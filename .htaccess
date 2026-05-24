@@ -1,0 +1,18 @@
+Options -Indexes
+RewriteEngine On
+
+# Block direct access to sensitive directories
+RewriteRule ^(config|database|views|uploads/proxy-cache)/ - [F,L]
+
+# Block sensitive files
+<Files ".env">
+  Require all denied
+</Files>
+<FilesMatch "\.(env|env\.example|sql|log|bak|zip|md)$">
+  Require all denied
+</FilesMatch>
+
+# Route everything through index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]

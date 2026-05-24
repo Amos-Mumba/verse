@@ -1,0 +1,5 @@
+# Block direct access to uploads directory (except via PHP)
+Options -Indexes
+<FilesMatch "\.php$">
+  Deny from all
+</FilesMatch>
